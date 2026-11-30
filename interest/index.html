@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Hat and DEF CON Interest</title>
+<style>
+  :root {
+    --bg: #f3f5f8; --card: #ffffff; --ink: #172030; --muted: #5a6474; --line: #e1e5eb; --line-strong: #c9d0da;
+    --soft: #f1f3f7; --field: #ffffff;
+    --band: #0c2340; --band-ink: #ffffff; --band-muted: #c3cedf; --eyebrow: #ffb18c;
+    --accent: #e8551d; --accent-hover: #cf4712; --accent-soft: #fff1ea;
+    --navy-btn: #0c2340; --focus: #2f6fed; --focus-ring: rgba(47, 111, 237, .35);
+    --ok: #17804a; --ok-bg: #e7f6ee; --warn: #8a5300; --warn-bg: #fff4df; --bad: #b42318; --bad-bg: #fdecea;
+    --info: #1d4f91; --info-bg: #eaf1fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1219; --card: #151b24; --ink: #e6eaf0; --muted: #9ba6b5; --line: #262f3b; --line-strong: #394454;
+      --soft: #1c2430; --field: #0f141b; --band: #0a1b31; --band-muted: #9fb0c8;
+      --accent-soft: rgba(232, 85, 29, .14); --navy-btn: #2a4a78; --focus-ring: rgba(96, 146, 255, .45);
+      --ok: #5cd394; --ok-bg: rgba(92, 211, 148, .12); --warn: #f2b85b; --warn-bg: rgba(242, 184, 91, .12);
+      --bad: #ff8a80; --bad-bg: rgba(255, 138, 128, .12); --info: #9cc2ff; --info-bg: rgba(156, 194, 255, .12);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .band { background: var(--band); color: var(--band-ink); padding: 36px 16px 84px; }
+  .band .inner, main { max-width: 760px; margin: 0 auto; }
+  .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--eyebrow); }
+  h1 { margin: 0 0 6px; font-size: clamp(26px, 4.5vw, 34px); line-height: 1.15; letter-spacing: -.01em; }
+  .band p.sub { margin: 0; color: var(--band-muted); }
+  main { margin-top: -56px; padding: 0 16px 56px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 32px; box-shadow: 0 12px 32px rgba(12, 35, 64, .08); margin-bottom: 20px; }
+  @media (max-width: 560px) { .card { padding: 20px; border-radius: 14px; } }
+  h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
+  h3 { margin: 24px 0 10px; font-size: 17px; }
+  .lead { margin: 0 0 16px; color: var(--muted); }
+  .facts { margin: 0 0 16px; padding-left: 20px; }
+  .facts li { margin-bottom: 4px; }
+  .video { display: flex; gap: 16px; align-items: center; padding: 16px; border-radius: 12px; background: var(--soft); text-decoration: none; color: var(--ink); border: 1px solid var(--line); }
+  .video:hover { border-color: var(--accent); }
+  .video:focus-visible { outline: 3px solid var(--focus-ring); }
+  .play { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; }
+  .play svg { width: 22px; height: 22px; margin-left: 3px; }
+  .video b { display: block; }
+  .video span.small { font-size: 14px; color: var(--muted); }
+  .alert { border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 0 0 20px; }
+  .alert.info { background: var(--info-bg); color: var(--info); }
+  .alert.warn { background: var(--warn-bg); color: var(--warn); }
+  .alert.bad { background: var(--bad-bg); color: var(--bad); }
+  .field { margin-bottom: 18px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; gap: 0; } }
+  label, .label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+  .opt { font-weight: 400; color: var(--muted); }
+  input[type=text], input[type=email], input[type=date], select, textarea { width: 100%; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line-strong); border-radius: 9px; }
+  textarea { min-height: 90px; resize: vertical; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus-ring); outline-offset: 0; border-color: var(--focus); }
+  [aria-invalid=true] { border-color: var(--bad) !important; }
+  .hint { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choices.two { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
+  @media (max-width: 560px) { .choices { grid-template-columns: 1fr; } }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span { display: block; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 10px; text-align: center; font-weight: 600; background: var(--field); }
+  .choice input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .choice input:focus-visible + span { outline: 3px solid var(--focus-ring); }
+  fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+  legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: var(--accent-hover); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .done-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .done-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); }
+  .done-icon svg { width: 26px; height: 26px; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 16px 32px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+  <header class="band">
+    <div class="inner">
+      <p class="eyebrow">UTSA class cohort</p>
+      <h1 id="title">Black Hat and DEF CON Interest</h1>
+      <p class="sub" id="instructor"></p>
+    </div>
+  </header>
+
+  <main>
+    <div class="card" id="loadingView"><p class="hint" style="margin:0;font-size:15px">Loading&hellip;</p></div>
+
+    <div class="card" id="loadErrorView" hidden>
+      <h2>This page couldn&rsquo;t load</h2>
+      <p class="lead">Check your internet connection, then try again.</p>
+      <button type="button" class="btn" onclick="location.reload()">Try again</button>
+    </div>
+
+    <div class="card" id="closedView" hidden>
+      <h2>This interest form is closed</h2>
+      <p class="lead">Please contact your instructor if you would still like to be added to the list.</p>
+    </div>
+
+    <div id="formView" hidden>
+      <div class="card">
+        <h2>Step 1: Watch the video</h2>
+        <p class="lead">Before you answer, watch this short overview of Black Hat and DEF CON and what to expect if you travel with the group.</p>
+        <a class="video" id="videoLink" target="_blank" rel="noopener">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span><b id="videoTitle"></b><span class="small">Opens in Panopto. Sign in with your UTSA account if asked.</span></span>
+        </a>
+        <h3>The events</h3>
+        <ul class="facts" id="eventLines"></ul>
+        <div class="alert info" id="costNote" style="margin:0"></div>
+      </div>
+
+      <form class="card" id="form" novalidate>
+        <h2>Step 2: Tell us if you&rsquo;re interested</h2>
+        <p class="lead">Everyone is welcome to answer, including &ldquo;not interested.&rdquo; It helps with planning and with future opportunities.</p>
+        <div class="alert bad" id="formError" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="section">Which UTSA class are you in (or were you in)?</label>
+          <select id="section" required><option value="">Choose your class&hellip;</option></select>
+        </div>
+
+        <fieldset>
+          <legend>Are you interested in going?</legend>
+          <div class="choices" id="interestChoices"></div>
+        </fieldset>
+
+        <div class="row2">
+          <div class="field"><label for="first">First name</label><input type="text" id="first" autocomplete="given-name" maxlength="50" required></div>
+          <div class="field"><label for="last">Last name</label><input type="text" id="last" autocomplete="family-name" maxlength="50" required></div>
+        </div>
+        <div class="field">
+          <label for="email">Personal email</label>
+          <input type="email" id="email" autocomplete="email" maxlength="100" placeholder="name@example.com" required>
+          <p class="hint">Please don&rsquo;t use your UTSA email. A personal address lets us reach you after you graduate.</p>
+        </div>
+
+        <div id="interestedFields" hidden>
+          <div class="field">
+            <label for="graduation">Expected graduation date <span class="opt">(an estimate is fine)</span></label>
+            <input type="date" id="graduation">
+            <p class="hint">If you expect to graduate before the event, you&rsquo;re still welcome. We&rsquo;ll do our best to accommodate.</p>
+          </div>
+          <fieldset>
+            <legend>Do you have concerns about the estimated cost?</legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" name="costConcern" value="Yes"><span>Yes</span></label>
+              <label class="choice"><input type="radio" name="costConcern" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="budgetField" hidden>
+            <label for="budget">What all-inclusive budget would be realistic for you? <span class="opt">(optional)</span></label>
+            <input type="text" id="budget" maxlength="200">
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Keep me posted about future events (Black Hat, DEF CON, and similar opportunities)</legend>
+          <div class="choices two">
+            <label class="choice"><input type="radio" name="keepPosted" value="Yes" checked><span>Yes</span></label>
+            <label class="choice"><input type="radio" name="keepPosted" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="comments">Anything else we should know? <span class="opt">(optional)</span></label>
+          <textarea id="comments" maxlength="2000"></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Submit</button>
+      </form>
+    </div>
+
+    <div class="card" id="doneView" hidden>
+      <div class="done-head">
+        <span class="done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <div><h2 style="margin:0">Thanks, <span id="doneName"></span>!</h2><p class="hint" style="margin:0" id="doneWhen"></p></div>
+      </div>
+      <p id="doneText"></p>
+      <p class="hint">Changed your mind? Submit the form again at any time. Your newest answer is the one that counts.</p>
+      <button type="button" class="btn" style="background:var(--navy-btn)" onclick="location.reload()">Submit another response</button>
+    </div>
+  </main>
+  <footer>UTSA students only. Your answers are seen only by your instructor and are used to plan group travel.</footer>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbxOiX6OhaJlWxPn031g4D8HcqEnybjIf69fmYJkH562ZYWEyHuqCDZulLyQFlUG-5kY/exec';
+const $ = id => document.getElementById(id);
+let cfg = null;
+
+async function call(action, payload) {
+  let res;
+  try {
+    res = await fetch(API, { method: 'POST', body: JSON.stringify({ action, payload }), credentials: 'omit' });
+  } catch (e) {
+    throw new Error('Could not reach the server. Check your internet connection and try again.');
+  }
+  const data = await res.json().catch(() => null);
+  if (!data) throw new Error('The server sent an unexpected reply. Please try again.');
+  if (!data.ok) throw new Error(data.error || 'Something went wrong.');
+  return data.result;
+}
+
+function show(id) {
+  ['loadingView', 'loadErrorView', 'closedView', 'formView', 'doneView'].forEach(v => { $(v).hidden = v !== id; });
+}
+
+function el(tag, attrs, text) {
+  const n = document.createElement(tag);
+  Object.assign(n, attrs || {});
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function radioValue(name) {
+  const r = document.querySelector('input[name="' + name + '"]:checked');
+  return r ? r.value : '';
+}
+
+function syncConditional() {
+  const interest = radioValue('interest');
+  $('interestedFields').hidden = !interest || interest === 'Not interested';
+  $('budgetField').hidden = radioValue('costConcern') !== 'Yes';
+}
+
+async function init() {
+  const params = new URLSearchParams(location.search);
+  try {
+    cfg = await call('interestConfig', { section: params.get('section') || '' });
+  } catch (e) {
+    show('loadErrorView');
+    return;
+  }
+  document.title = cfg.title;
+  $('title').textContent = cfg.title;
+  $('instructor').textContent = 'Organized by ' + cfg.instructor;
+  if (cfg.closed) { show('closedView'); return; }
+
+  $('videoLink').href = cfg.videoUrl;
+  $('videoTitle').textContent = cfg.videoTitle;
+  cfg.eventLines.forEach(t => $('eventLines').appendChild(el('li', {}, t)));
+  $('costNote').textContent = cfg.costNote;
+
+  const sel = $('section');
+  cfg.terms.forEach(t => {
+    const g = el('optgroup', { label: t.term });
+    t.sections.forEach(s => g.appendChild(el('option', { value: s + ' (' + t.term + ')' }, s)));
+    sel.appendChild(g);
+  });
+  sel.appendChild(el('option', { value: cfg.otherClass }, cfg.otherClass));
+  if (cfg.section) sel.value = cfg.section;
+
+  cfg.interestChoices.forEach(c => {
+    const lab = el('label', { className: 'choice' });
+    lab.appendChild(el('input', { type: 'radio', name: 'interest', value: c }));
+    lab.appendChild(el('span', {}, c));
+    $('interestChoices').appendChild(lab);
+  });
+  document.querySelectorAll('input[name=interest], input[name=costConcern]').forEach(r => r.addEventListener('change', syncConditional));
+  show('formView');
+}
+
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('formError');
+  err.hidden = true;
+  document.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
+  const payload = {
+    section: $('section').value,
+    interest: radioValue('interest'),
+    first: $('first').value,
+    last: $('last').value,
+    email: $('email').value,
+    graduation: $('graduation').value,
+    costConcern: radioValue('costConcern'),
+    budget: $('budget').value,
+    keepPosted: radioValue('keepPosted'),
+    comments: $('comments').value
+  };
+  const problems = [];
+  const flag = (cond, id, msg) => { if (cond) { problems.push(msg); if (id) $(id).setAttribute('aria-invalid', 'true'); } };
+  flag(!payload.section, 'section', 'Choose your UTSA class.');
+  flag(!payload.interest, null, 'Choose whether you are interested.');
+  flag(!payload.first.trim(), 'first', 'Enter your first name.');
+  flag(!payload.last.trim(), 'last', 'Enter your last name.');
+  flag(!/^\S+@\S+\.\S+$/.test(payload.email.trim()), 'email', 'Enter a valid personal email.');
+  flag(/@(my\.)?utsa\.edu\s*$/i.test(payload.email), 'email', 'Use a personal email, not your UTSA email.');
+  if (payload.interest && payload.interest !== 'Not interested') {
+    flag(!payload.graduation, 'graduation', 'Enter your expected graduation date.');
+    flag(!payload.costConcern, null, 'Answer the question about the estimated cost.');
+  }
+  if (problems.length) {
+    err.textContent = problems.join(' ');
+    err.hidden = false;
+    err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const btn = $('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting&hellip;';
+  try {
+    const r = await call('interest', payload);
+    $('doneName').textContent = r.first;
+    $('doneWhen').textContent = 'Received ' + r.when;
+    $('doneText').textContent = r.interest === 'Not interested'
+      ? 'We recorded that you are not interested this time. ' + (r.keepPosted === 'Yes' ? 'We will still let you know about future events.' : 'We will not contact you about future events.')
+      : 'We recorded your answer: ' + r.interest + '. We will reach out at your personal email with next steps as plans come together.';
+    show('doneView');
+    window.scrollTo(0, 0);
+  } catch (e) {
+    err.textContent = e.message;
+    err.hidden = false;
+    btn.disabled = false;
+    btn.textContent = 'Submit';
+  }
+});
+
+init();
+</script>
+</body>
+</html>
